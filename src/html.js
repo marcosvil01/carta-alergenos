@@ -2,6 +2,7 @@
 import { ALERGENOS } from './alergenos.js';
 import { ESTILOS, NOMBRES_ESTILO } from './estilos.js';
 import { esc, colorValido, tintaSobre, enumerar } from './util.js';
+import { simbolos, icono } from './iconos.js';
 
 export { esc, colorValido, tintaSobre, enumerar } from './util.js';
 export { paginaImprimible } from './imprimible.js';
@@ -13,7 +14,7 @@ const slug = (s, i) => 's' + i + '-' + s.normalize('NFD').replace(/[^\w]+/g, '-'
 
 function plato(p) {
   const alg = p.alergenos.length
-    ? `<div class="alg"><span class="et">Contiene</span><ul aria-label="Contiene">${p.alergenos.map((id) => `<li>${esc(NOMBRE[id])}</li>`).join('')}</ul></div>`
+    ? `<div class="alg"><span class="et">Contiene</span><ul aria-label="Contiene">${p.alergenos.map((id) => `<li>${icono(id)}<span>${esc(NOMBRE[id])}</span></li>`).join('')}</ul></div>`
     : `<p class="sin-alg"><span class="et">Sin alérgenos declarados</span></p>`;
   const trz = p.trazas.length
     ? `<p class="trz"><span class="marca" aria-hidden="true">T</span><span class="txt">Puede contener trazas de ${esc(enumerar(p.trazas.map((id) => NOMBRE[id].toLowerCase())))}</span></p>`
@@ -32,11 +33,11 @@ const fuentesCSS = (estilo) => ESTILOS[estilo].fuentes
 
 // Base común: estructura, comportamiento y movimiento. Los estilos solo pintan.
 const CSS_BASE = `
-:root{--margen:1.25rem;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Alfa Slab One",Georgia,serif;--et:"Barlow Condensed","Arial Narrow",sans-serif-condensed,sans-serif;--mano:"Kalam","Segoe Print","Comic Sans MS",cursive;
+:root{--margen:1.25rem;--ancho:42rem;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Alfa Slab One",Georgia,serif;--et:"Barlow Condensed","Arial Narrow",sans-serif-condensed,sans-serif;--mano:"Kalam","Segoe Print","Comic Sans MS",cursive;
 --ease-out:cubic-bezier(0.23,1,0.32,1)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 var(--sans)}
-.envoltura{max-width:42rem;margin:0 auto;padding:0 var(--margen)}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 var(--margen)}
 .saltar{position:absolute;left:-999px}.saltar:focus{left:1rem;top:1rem;z-index:20;background:var(--fondo);color:var(--tinta);padding:.6rem 1rem}
 :focus-visible{outline:3px solid var(--marca);outline-offset:3px}
 .medallon h1{margin:0}
@@ -70,8 +71,13 @@ ul.platos{list-style:none;margin:0;padding:0}
 .pre{white-space:nowrap;font-variant-numeric:tabular-nums}
 .desc{margin:.25rem 0 0;color:var(--suave)}
 .alg,.sin-alg,.trz{margin:.55rem 0 0}
-.alg ul{list-style:none;margin:0;padding:0;display:inline}
-.alg li{display:inline}
+.alg{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem}
+.alg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem .9rem}
+.alg li{display:inline-flex;align-items:center;gap:.4rem}
+.ico{flex:none;width:1.75rem;height:1.75rem;padding:.3rem;border-radius:50%;background:var(--c);color:var(--ci)}
+.opciones .ico{width:2rem;height:2rem}
+@media (max-width:22.5rem){dialog{width:calc(100% - 1rem)}dialog form{padding:1.1rem .85rem}dialog .opciones{gap:.35rem;grid-template-columns:1fr}dialog .opciones label{min-height:42px}dialog .opciones label{padding:.35rem 1rem .35rem .45rem;gap:.4rem;font-size:.92rem}dialog .opciones .ico{width:1.6rem;height:1.6rem;padding:.25rem}}
+@media (min-width:64rem){:root{--ancho:70rem}ul.platos{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem}.opciones{grid-template-columns:1fr 1fr 1fr}dialog{max-width:44rem}}
 .trz,.aviso{display:flex;gap:.5rem;align-items:center}
 .marca{flex:none;display:inline-grid;place-items:center;font-weight:700;font-family:var(--sans)}
 .aviso{display:none;margin:.65rem 0 0;padding:.5rem .7rem;border-left:3px solid var(--aviso);background:var(--panel);color:var(--aviso);font-weight:600;font-size:.92rem}
@@ -88,11 +94,16 @@ dialog:not([open])::backdrop{opacity:0}
 dialog form{padding:1.5rem}
 dialog h2{margin:0 0 .35rem}
 dialog p{margin:0 0 1rem;color:var(--suave)}
-.opciones{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 1.25rem;padding:0;border:0}
+.opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 1.25rem;padding:0;border:0}
 .opciones label{display:flex;gap:.6rem;align-items:center;min-height:46px;padding:.4rem .75rem;border:1.5px solid var(--linea);cursor:pointer;
 transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s var(--ease-out)}
 .opciones label:active{transform:scale(.97)}
-.opciones input{flex:none;width:1.15rem;height:1.15rem;margin:0;accent-color:var(--marca)}
+.opciones label{position:relative;padding-right:1.15rem;gap:.5rem}
+.opciones label span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.opciones input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opciones label:has(input:focus-visible){outline:3px solid var(--marca);outline-offset:2px}
+.opciones label::after{content:"";position:absolute;right:.45rem;top:.35rem;width:.32rem;height:.6rem;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(.6);opacity:0;transition:opacity .15s ease,transform .18s var(--ease-out)}
+.opciones label:has(input:checked)::after{opacity:1;transform:rotate(45deg) scale(1)}
 .acciones{display:flex;gap:.5rem;justify-content:flex-end}
 .acciones button{min-height:44px;padding:0 1.15rem;border-radius:999px;border:1.5px solid var(--linea);background:transparent;transition:transform .12s var(--ease-out)}
 .acciones button:active{transform:scale(.96)}
@@ -158,6 +169,8 @@ export function paginaCarta(carta, { nombre, subtitulo = '', color = '#b8322a', 
 <style>${fuentesCSS(estilo)}:root{${vars}}${e.oscuro ? `@media (prefers-color-scheme:dark){:root{${e.oscuro}}}` : ''}${CSS_BASE}${e.css}</style>
 </head>
 <body>
+<!-- Pictogramas de alérgenos: trazo de Lucide, licencia ISC, (c) Lucide Icons and Contributors -->
+${simbolos()}
 <a class="saltar" href="#carta">Ir a la carta</a>
 <header class="cab">
   <div class="medallon entra" style="--i:0"><span class="pre">Carta</span><h1>${esc(nombre)}</h1><span class="post">Con alérgenos</span></div>
@@ -185,7 +198,7 @@ ${s.platos.map(plato).join('\n')}
     <h2 id="filtro-t">¿Qué no puedes comer?</h2>
     <p>Ocultamos los platos que lo contienen y te avisamos de las posibles trazas.</p>
     <fieldset class="opciones"><legend class="saltar">Alérgenos</legend>
-${ALERGENOS.map((a) => `      <label><input type="checkbox" name="a" value="${a.id}"> ${esc(a.nombre)}</label>`).join('\n')}
+${ALERGENOS.map((a) => `      <label><input type="checkbox" name="a" value="${a.id}">${icono(a.id)}<span>${esc(a.nombre)}</span></label>`).join('\n')}
     </fieldset>
     <div class="acciones"><button type="button" class="limpiar">Quitar filtro</button><button class="ok">Aplicar</button></div>
   </form>

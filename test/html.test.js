@@ -39,12 +39,12 @@ test('carta: cada plato con sus datos para el filtro, precio en formato español
 
 test('tabla imprimible: 14 columnas y marcas correctas', () => {
   const html = paginaImprimible(carta, { nombre: 'Casa' });
-  assert.equal((html.match(/<th scope="col"><span>/g) || []).length, 14);
+  assert.equal((html.match(/<th scope="col"><span>[^<]*<\/span><svg class="ico"/g) || []).length, 14);
   const fila = html.split('\n').find((l) => l.includes('onerror'));
-  const celdas = fila.match(/<td[^>]*>[^<]*<\/td>/g);
+  const celdas = fila.match(/<td[^>]*>.*?<\/td>/g);
   assert.equal(celdas.length, 14);
-  assert.equal(celdas[6], '<td class="si" aria-label="Contiene">●</td>'); // leche
-  assert.equal(celdas[5], '<td class="tr" aria-label="Puede contener trazas">T</td>'); // soja
+  assert.match(celdas[6], /class="si".*aria-label="Contiene"/); // leche
+  assert.match(celdas[5], /class="tr".*aria-label="Puede contener trazas">T</); // soja
   assert.equal(celdas.filter((c) => c === '<td></td>').length, 12);
 });
 
@@ -63,7 +63,7 @@ test('los tres estilos generan su carta y piden sus letras', async () => {
     const h = paginaCarta(carta, { nombre: 'Bar <Pepe>', estilo });
     assert.match(h, new RegExp(`data-estilo="${estilo}"`));
     assert.match(h, /Bar &lt;Pepe&gt;/);
-    assert.match(h, /<li>Huevos<\/li><li>Leche<\/li>/);
+    assert.match(h, /<use href="#a-huevos"\/><\/svg><span>Huevos<\/span><\/li><li>.*<span>Leche<\/span>/);
     for (const f of fuentesDe(estilo)) assert.ok(h.includes(`fuentes/${f}`), `${estilo} enlaza ${f}`);
   }
   assert.deepEqual(fuentesDe('clasica'), []);

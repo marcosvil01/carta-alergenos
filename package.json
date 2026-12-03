@@ -21,7 +21,8 @@
     "bin",
     "src",
     "ejemplo",
-    "fuentes"
+    "fuentes",
+    "LICENSE-lucide.txt"
   ],
   "scripts": {
     "test": "node --test"

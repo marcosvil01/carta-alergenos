@@ -42,13 +42,13 @@ nav.secciones a::after{background:var(--marca);height:3px}
 .plato h3{font:700 1.3rem/1.15 var(--et);letter-spacing:.01em}
 .pre{font:700 1.2rem/1 var(--et);color:var(--tinta)}
 .alg,.sin-alg{font:600 .85rem/1.35 var(--et);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
-.alg li+li::before{content:"·";margin:0 .45em;color:var(--oro)}
 .et{color:var(--marca);font-weight:700;margin-right:.6em}
+.alg .et{flex-basis:100%}
 .trz{font:600 .85rem/1.35 var(--et);letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
 .marca{border:1.5px solid currentColor;border-radius:50%;width:1.25rem;height:1.25rem;font-size:.75rem;letter-spacing:0}
 dialog{border-radius:6px;box-shadow:0 0 0 2px var(--oro),0 0 0 6px var(--fondo),0 0 0 7px var(--oro),0 24px 60px rgb(0 0 0/.35)}
 dialog h2{font:400 1.6rem/1.1 var(--display);color:var(--marca)}
-.opciones label{font:600 1rem/1.1 var(--et);letter-spacing:.06em;text-transform:uppercase;border-radius:4px}
+.opciones label{font:600 1rem/1.1 var(--et);letter-spacing:.03em;text-transform:uppercase;border-radius:4px}
 .opciones label:has(input:checked){background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
 .acciones .ok{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
 .acciones button{font:700 .95rem/1 var(--et);letter-spacing:.12em;text-transform:uppercase}
@@ -68,7 +68,7 @@ footer.pie{border-top:4px double var(--oro)}
     oscuro: '',
     css: `
 html{background:#5b3a22}
-body{background:radial-gradient(120% 60% at 20% 0%,#2b3236 0%,#20262a 55%) fixed;color:var(--tinta);max-width:44rem;margin:0 auto;box-shadow:0 0 0 10px #6b4428,0 0 0 12px #4a2c17;min-height:100vh}
+body{background:radial-gradient(120% 60% at 20% 0%,#2b3236 0%,#20262a 55%) fixed;color:var(--tinta);max-width:74rem;margin:0 auto;box-shadow:0 0 0 10px #6b4428,0 0 0 12px #4a2c17;min-height:100vh}
 .cab{text-align:center;padding:2.5rem 1.25rem 1rem}
 .medallon .pre,.medallon .post{display:none}
 .medallon h1{font:700 clamp(2.4rem,11vw,3.2rem)/1 var(--mano);letter-spacing:.01em}
@@ -87,14 +87,15 @@ nav.secciones a::after{background:var(--tiza);height:2px;border-radius:2px}
 .pre{font:700 1.35rem/1 var(--mano);color:var(--tiza)}
 .desc{color:var(--suave)}
 .alg,.sin-alg,.trz{font:400 1.08rem/1.3 var(--mano);color:var(--verde)}
-.alg li+li::before{content:", "}
+.ico{background:none;padding:.22rem;border:1.5px solid currentColor;color:color-mix(in srgb,var(--c) 40%,#fff)}
 .et{display:none}
 .sin-alg .et{display:inline}
 .trz{color:var(--suave)}
 .marca{border:1.5px solid currentColor;border-radius:50%;width:1.35rem;height:1.35rem;font-size:.85rem}
 dialog{background:#262d31;border:2px solid var(--linea)}
 dialog h2{font:700 1.9rem/1.1 var(--mano);color:var(--tiza)}
-.opciones label{font:700 1.1rem/1.1 var(--mano)}
+.opciones label{font:700 1.05rem/1.1 var(--mano)}
+@media (max-width:24rem){.opciones label{font-size:.92rem}}
 .opciones label:has(input:checked){border-color:var(--tiza);color:var(--tiza);background:rgb(236 201 75/.08)}
 .acciones .ok{background:var(--tiza);color:#20262a;border-color:var(--tiza)}
 .acciones button{font:700 1.1rem/1 var(--mano)}
@@ -112,7 +113,7 @@ dialog h2{font:700 1.9rem/1.1 var(--mano);color:var(--tiza)}
     },
     oscuro: '--fondo:#121212;--tinta:#f2f2f2;--suave:#a8a8a8;--linea:#2a2a2a;--chip:#1f1f1f;--marca:#f2f2f2;--panel:#1b1b1b;--aviso:#ffb066;',
     css: `
-.cab{padding:2.25rem var(--margen) .75rem}
+.cab{padding:2.25rem max(var(--margen),calc((100% - var(--ancho)) / 2 + var(--margen))) .75rem}
 .medallon .pre{display:none}
 .medallon h1{font:700 clamp(1.9rem,7vw,2.4rem)/1.1 var(--sans);letter-spacing:-.02em}
 .medallon .post{display:none}
@@ -130,8 +131,9 @@ nav.secciones a::after{background:var(--acento);height:2px}
 .banda h2::after{content:"";display:block;width:2rem;height:3px;margin-top:.45rem;background:var(--acento);border-radius:2px}
 .plato h3{font:600 1.08rem/1.3 var(--sans)}
 .pre{font-weight:650}
-.alg ul{display:flex;flex-wrap:wrap;gap:.35rem}
-.alg li{display:block;font-size:.8125rem;padding:.2rem .65rem;border-radius:999px;background:var(--chip)}
+.alg ul{gap:.4rem}
+.alg li{font-size:.875rem;padding:.2rem .75rem .2rem .2rem;border-radius:999px;background:var(--chip)}
+.alg .ico{width:1.6rem;height:1.6rem;padding:.25rem}
 .alg .et{display:none}
 .sin-alg,.trz{font-size:.875rem;color:var(--suave)}
 .sin-alg .et{font-weight:400}
