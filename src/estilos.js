@@ -1,0 +1,148 @@
+// Los tres estilos de carta. Cada uno: letras que necesita y CSS propio sobre la base común.
+// El color del local (--acento) llega ya validado; --sobre es el texto legible encima.
+import { contraste } from './util.js';
+
+const fuente = (familia, peso, archivo) => ({ familia, peso, archivo });
+
+export const ESTILOS = {
+  // Etiqueta litografiada de lata de conservas: cuatro tintas planas, sin degradados.
+  lata: {
+    nombre: 'Lata de conservas',
+    fuentes: [
+      fuente('Alfa Slab One', 400, 'AlfaSlabOne-Regular.ttf'),
+      fuente('Barlow Condensed', 600, 'barlow-condensed-600.woff2'),
+      fuente('Barlow Condensed', 700, 'barlow-condensed-700.woff2'),
+    ],
+    variables(acento) {
+      // El nombre y las etiquetas usan el color del local solo si se lee sobre el papel.
+      const sobrePapel = contraste(acento, '#f6f2ea') >= 4.5 ? acento : '#1f2d5c';
+      return `--fondo:#f6f2ea;--tinta:#1f2d5c;--suave:#4f5677;--linea:#d8d0bf;--oro:#c9952e;--marca:${sobrePapel};--panel:#fffdf8;--chip:transparent;--aviso:#8a4b00;`;
+    },
+    oscuro: '--fondo:#121831;--tinta:#efe8d8;--suave:#b7b9c9;--linea:#2c3558;--oro:#d9a43b;--marca:#f1c45a;--panel:#1a2142;--aviso:#f5b847;',
+    css: `
+body{font-family:var(--sans)}
+.cab{background:var(--acento);color:var(--sobre);padding:1.5rem 1.25rem 1.75rem;position:relative;isolation:isolate}
+.cab::before{content:"";position:absolute;inset:.5rem;border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:4px;pointer-events:none}
+.medallon{margin:.5rem auto 0;max-width:min(25rem,100%);aspect-ratio:1.9;border-radius:50%;background:var(--fondo);color:var(--tinta);display:grid;place-items:center;text-align:center;padding:1rem 1.5rem;border:3px solid var(--oro);box-shadow:0 0 0 6px var(--acento),0 0 0 8px var(--oro)}
+.medallon .pre,.medallon .post{display:block;font:700 .72rem/1 var(--et);letter-spacing:.28em;text-transform:uppercase}
+.medallon h1{font:400 clamp(1.7rem,7vw,2.6rem)/1.02 var(--display);color:var(--marca);margin:.4rem 0;text-wrap:balance}
+.cinta{position:relative;margin:1.1rem auto 0;width:max-content;max-width:calc(100% - 3.5rem);background:#1f2d5c;color:#f6f2ea;padding:.45rem 1rem;font:600 .9rem/1.2 var(--et);letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.cinta::before,.cinta::after{content:"";position:absolute;top:.35rem;bottom:-.35rem;width:1.1rem;background:#16214a;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+.cinta::before{left:-.85rem}.cinta::after{right:-.85rem;transform:scaleX(-1)}
+.barra{background:var(--fondo);border-bottom:2px solid var(--tinta)}
+nav.secciones a{font:600 .95rem/1 var(--et);letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+nav.secciones a .n{color:var(--oro);margin-right:.35em}
+nav.secciones a.activa{color:var(--tinta)}
+nav.secciones a::after{background:var(--marca);height:3px}
+.btn-filtro{background:var(--oro);color:#1f2d5c;border-radius:999px;font:700 .95rem/1 var(--et);letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 2px var(--oro),inset 0 0 0 3.5px #1f2d5c;border:0}
+.cuenta{background:#1f2d5c;color:#f6f2ea}
+.banda{margin:2.25rem calc(-1 * var(--margen)) .25rem;background:#1f2d5c;color:#f6f2ea;display:flex;align-items:baseline;gap:.75rem;padding:.7rem var(--margen);border-block:4px double var(--oro)}
+.banda .n{font:700 .8rem/1 var(--et);letter-spacing:.2em;color:var(--oro)}
+.banda h2{font:400 1.55rem/1.1 var(--display);letter-spacing:.01em}
+.plato h3{font:700 1.3rem/1.15 var(--et);letter-spacing:.01em}
+.pre{font:700 1.2rem/1 var(--et);color:var(--tinta)}
+.alg,.sin-alg{font:600 .85rem/1.35 var(--et);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
+.alg li+li::before{content:"·";margin:0 .45em;color:var(--oro)}
+.et{color:var(--marca);font-weight:700;margin-right:.6em}
+.trz{font:600 .85rem/1.35 var(--et);letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.marca{border:1.5px solid currentColor;border-radius:50%;width:1.25rem;height:1.25rem;font-size:.75rem;letter-spacing:0}
+dialog{border-radius:6px;box-shadow:0 0 0 2px var(--oro),0 0 0 6px var(--fondo),0 0 0 7px var(--oro),0 24px 60px rgb(0 0 0/.35)}
+dialog h2{font:400 1.6rem/1.1 var(--display);color:var(--marca)}
+.opciones label{font:600 1rem/1.1 var(--et);letter-spacing:.06em;text-transform:uppercase;border-radius:4px}
+.opciones label:has(input:checked){background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.acciones .ok{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.acciones button{font:700 .95rem/1 var(--et);letter-spacing:.12em;text-transform:uppercase}
+.resumen{border-left:4px solid var(--oro);border-radius:0;background:var(--panel)}
+footer.pie{border-top:4px double var(--oro)}
+`,
+  },
+
+  // Pizarra de bar escrita a tiza. Las descripciones van en letra de imprenta para leerse al sol.
+  pizarra: {
+    nombre: 'Pizarra de bar',
+    fuentes: [fuente('Kalam', 400, 'kalam-400.woff2'), fuente('Kalam', 700, 'kalam-700.woff2')],
+    variables(acento) {
+      const tiza = contraste(acento, '#20262a') >= 4.5 ? acento : '#ecc94b';
+      return `--fondo:#20262a;--tinta:#efeee8;--suave:#c4c6c2;--linea:rgb(239 238 232/.22);--tiza:${tiza};--marca:${tiza};--chip:transparent;--verde:#9fd0ae;--panel:#2a3135;--aviso:#ffb86b;`;
+    },
+    oscuro: '',
+    css: `
+html{background:#5b3a22}
+body{background:radial-gradient(120% 60% at 20% 0%,#2b3236 0%,#20262a 55%) fixed;color:var(--tinta);max-width:44rem;margin:0 auto;box-shadow:0 0 0 10px #6b4428,0 0 0 12px #4a2c17;min-height:100vh}
+.cab{text-align:center;padding:2.5rem 1.25rem 1rem}
+.medallon .pre,.medallon .post{display:none}
+.medallon h1{font:700 clamp(2.4rem,11vw,3.2rem)/1 var(--mano);letter-spacing:.01em}
+.cinta{margin:.5rem 0 0;font:400 1.2rem/1.2 var(--mano);color:var(--verde)}
+.barra{background:#20262a;border-bottom:2px dashed var(--linea)}
+nav.secciones a{font:700 1.15rem/1 var(--mano);color:var(--suave)}
+nav.secciones a .n{display:none}
+nav.secciones a.activa{color:var(--tinta)}
+nav.secciones a::after{background:var(--tiza);height:2px;border-radius:2px}
+.btn-filtro{background:transparent;color:var(--tiza);border:2px solid var(--tiza);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;font:700 1.15rem/1 var(--mano)}
+.cuenta{background:var(--tiza);color:#20262a}
+.banda{margin:2.25rem 0 .25rem;padding-bottom:.35rem;border-bottom:2px dashed var(--linea)}
+.banda .n{display:none}
+.banda h2{font:700 2rem/1.1 var(--mano);color:var(--tiza)}
+.plato h3{font:700 1.4rem/1.15 var(--mano)}
+.pre{font:700 1.35rem/1 var(--mano);color:var(--tiza)}
+.desc{color:var(--suave)}
+.alg,.sin-alg,.trz{font:400 1.08rem/1.3 var(--mano);color:var(--verde)}
+.alg li+li::before{content:", "}
+.et{display:none}
+.sin-alg .et{display:inline}
+.trz{color:var(--suave)}
+.marca{border:1.5px solid currentColor;border-radius:50%;width:1.35rem;height:1.35rem;font-size:.85rem}
+dialog{background:#262d31;border:2px solid var(--linea)}
+dialog h2{font:700 1.9rem/1.1 var(--mano);color:var(--tiza)}
+.opciones label{font:700 1.1rem/1.1 var(--mano)}
+.opciones label:has(input:checked){border-color:var(--tiza);color:var(--tiza);background:rgb(236 201 75/.08)}
+.acciones .ok{background:var(--tiza);color:#20262a;border-color:var(--tiza)}
+.acciones button{font:700 1.1rem/1 var(--mano)}
+.resumen{background:var(--panel);font-family:var(--mano);font-size:1.1rem}
+`,
+  },
+
+  // Carta QR clásica: blanca, limpia, el color del local en botones y detalles.
+  clasica: {
+    nombre: 'Clásica',
+    fuentes: [],
+    variables(acento) {
+      const enTexto = contraste(acento, '#ffffff') >= 4.5 ? acento : '#141414';
+      return `--fondo:#ffffff;--tinta:#141414;--suave:#5c5c5c;--linea:#ebebeb;--chip:#f3f3f1;--marca:${enTexto};--panel:#f6f6f4;--aviso:#9a3b00;`;
+    },
+    oscuro: '--fondo:#121212;--tinta:#f2f2f2;--suave:#a8a8a8;--linea:#2a2a2a;--chip:#1f1f1f;--marca:#f2f2f2;--panel:#1b1b1b;--aviso:#ffb066;',
+    css: `
+.cab{padding:2.25rem var(--margen) .75rem}
+.medallon .pre{display:none}
+.medallon h1{font:700 clamp(1.9rem,7vw,2.4rem)/1.1 var(--sans);letter-spacing:-.02em}
+.medallon .post{display:none}
+.cinta{margin:.35rem 0 0;color:var(--suave)}
+.barra{background:color-mix(in srgb,var(--fondo) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+nav.secciones a{font-weight:600;color:var(--suave)}
+nav.secciones a .n{display:none}
+nav.secciones a.activa{color:var(--tinta)}
+nav.secciones a::after{background:var(--acento);height:2px}
+.btn-filtro{background:var(--acento);color:var(--sobre);border:0;border-radius:999px;font-weight:650}
+.cuenta{background:var(--sobre);color:var(--acento)}
+.banda{margin:2rem 0 .25rem}
+.banda .n{display:none}
+.banda h2{font:700 1.35rem/1.2 var(--sans);letter-spacing:-.01em}
+.banda h2::after{content:"";display:block;width:2rem;height:3px;margin-top:.45rem;background:var(--acento);border-radius:2px}
+.plato h3{font:600 1.08rem/1.3 var(--sans)}
+.pre{font-weight:650}
+.alg ul{display:flex;flex-wrap:wrap;gap:.35rem}
+.alg li{display:block;font-size:.8125rem;padding:.2rem .65rem;border-radius:999px;background:var(--chip)}
+.alg .et{display:none}
+.sin-alg,.trz{font-size:.875rem;color:var(--suave)}
+.sin-alg .et{font-weight:400}
+.marca{border:1.5px solid currentColor;border-radius:4px;width:1.15rem;height:1.15rem;font-size:.7rem}
+dialog{border-radius:18px}
+dialog h2{font:700 1.4rem/1.2 var(--sans)}
+.opciones label{border-radius:12px}
+.opciones label:has(input:checked){border-color:var(--acento);background:var(--chip);font-weight:600}
+.acciones .ok{background:var(--acento);color:var(--sobre);border-color:var(--acento)}
+`,
+  },
+};
+
+export const NOMBRES_ESTILO = Object.keys(ESTILOS);

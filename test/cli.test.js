@@ -36,3 +36,13 @@ test('opciones no válidas', () => {
   assert.match(run(EJEMPLO, '--nombre', 'a', '--url', 'javascript:alert(1)').stderr, /--url/);
   assert.equal(run('--ayuda').status, 0);
 });
+
+test('--estilo copia sus letras con su licencia y rechaza estilos inventados', () => {
+  const out = mkdtempSync(join(tmpdir(), 'carta-'));
+  const r = run(EJEMPLO, '--nombre', 'Casa', '--estilo', 'pizarra', '--salida', out);
+  assert.equal(r.status, 0, r.stderr);
+  for (const f of ['kalam-400.woff2', 'kalam-700.woff2', 'OFL-kalam.txt']) assert.ok(existsSync(join(out, 'fuentes', f)), f);
+  const malo = run(EJEMPLO, '--nombre', 'Casa', '--estilo', 'neon', '--salida', mkdtempSync(join(tmpdir(), 'carta-')));
+  assert.equal(malo.status, 1);
+  assert.match(malo.stderr, /lata, pizarra, clasica/);
+});

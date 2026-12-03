@@ -53,3 +53,26 @@ test('enumerar en español', () => {
   assert.equal(enumerar(['a', 'b']), 'a y b');
   assert.equal(enumerar(['a', 'b', 'c'], 'ni'), 'a, b ni c');
 });
+
+test('los tres estilos generan su carta y piden sus letras', async () => {
+  const { NOMBRES_ESTILO } = await import('../src/estilos.js');
+  const { fuentesDe } = await import('../src/html.js');
+  const carta = leerCarta('Sección;Plato;Alérgenos\nPostres;Flan;huevos, leche\n');
+  assert.deepEqual(NOMBRES_ESTILO, ['lata', 'pizarra', 'clasica']);
+  for (const estilo of NOMBRES_ESTILO) {
+    const h = paginaCarta(carta, { nombre: 'Bar <Pepe>', estilo });
+    assert.match(h, new RegExp(`data-estilo="${estilo}"`));
+    assert.match(h, /Bar &lt;Pepe&gt;/);
+    assert.match(h, /<li>Huevos<\/li><li>Leche<\/li>/);
+    for (const f of fuentesDe(estilo)) assert.ok(h.includes(`fuentes/${f}`), `${estilo} enlaza ${f}`);
+  }
+  assert.deepEqual(fuentesDe('clasica'), []);
+  assert.throws(() => paginaCarta(carta, { nombre: 'X', estilo: 'neon' }), /no existe/);
+});
+
+test('el color del local solo se usa como texto si se lee', () => {
+  const carta = leerCarta('Sección;Plato;Alérgenos\nPostres;Flan;huevos\n');
+  // Amarillo claro sobre papel no llega a 4,5:1: el nombre cae a la tinta azul.
+  assert.match(paginaCarta(carta, { nombre: 'X', color: '#f5d742', estilo: 'lata' }), /--marca:#1f2d5c/);
+  assert.match(paginaCarta(carta, { nombre: 'X', color: '#8a1c14', estilo: 'lata' }), /--marca:#8a1c14/);
+});

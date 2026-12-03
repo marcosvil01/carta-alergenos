@@ -19,7 +19,7 @@ Solo son obligatorias **Plato** y **Alérgenos**. Tienes un ejemplo completo en 
 2. Genera la carta:
 
 ```bash
-npx carta-alergenos carta.csv --nombre "Casa Pepe" --color "#9a3412" --url https://casapepe.example/carta
+npx carta-alergenos carta.csv --nombre "Casa Pepe" --estilo lata --color "#b8322a" --url https://casapepe.example/carta
 ```
 
 Sale una carpeta `carta/` con:
@@ -27,6 +27,16 @@ Sale una carpeta `carta/` con:
 - `index.html`: la carta para el móvil, con filtro por alérgenos y modo oscuro.
 - `alergenos.html`: la tabla de platos × 14 alérgenos, lista para imprimir en A4 apaisado.
 - `qr.svg`: el código QR que lleva a la carta (solo si pasas `--url`).
+
+## Tres estilos
+
+Demostración en vivo (móvil, ordenador o tele): https://marcosvil01.github.io/carta-alergenos/
+
+- **lata**: etiqueta de lata de conservas antigua, tintas planas, medallón y cinta.
+- **pizarra**: escrita a tiza; las descripciones van en letra de imprenta para leerse bien.
+- **clasica**: blanca y limpia, con el color del local.
+
+Las letras (Alfa Slab One, Barlow Condensed, Kalam; licencia SIL OFL) van dentro del paquete y se copian junto a la carta en `fuentes/`: no se carga nada de Google ni de otros servidores. Las animaciones respetan «reducir movimiento» del sistema.
 
 ## Seguridad alimentaria: por qué es estricto
 
@@ -48,6 +58,7 @@ Los 14 alérgenos son los del anexo II del [Reglamento (UE) 1169/2011](https://e
 |---|---|
 | `--nombre` | Nombre del local (obligatorio) |
 | `--subtitulo` | Línea bajo el nombre |
+| `--estilo` | `lata` (etiqueta de conserva, por defecto), `pizarra` (tiza de bar) o `clasica` (blanca y limpia) |
 | `--color` | Color del local en hex; el texto encima se pone blanco o negro según el contraste |
 | `--url` | Dónde estará publicada la carta; genera `qr.svg` |
 | `--salida` | Carpeta de salida (por defecto `carta`) |
