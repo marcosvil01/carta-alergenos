@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,4 +45,24 @@ test('--estilo copia sus letras con su licencia y rechaza estilos inventados', (
   const malo = run(EJEMPLO, '--nombre', 'Casa', '--estilo', 'neon', '--salida', mkdtempSync(join(tmpdir(), 'carta-')));
   assert.equal(malo.status, 1);
   assert.match(malo.stderr, /lata, pizarra, clasica/);
+});
+
+test('fotos: se copian junto a la carta; si falta una no se genera nada', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'carta-'));
+  mkdirSync(join(dir, 'fotos'));
+  writeFileSync(join(dir, 'fotos', 'pan.webp'), 'x');
+  writeFileSync(join(dir, 'carta.csv'), 'plato;alergenos;foto\nPan;gluten;fotos/pan.webp\n');
+  writeFileSync(join(dir, 'menu.csv'), 'seccion;plato;alergenos;foto\nPrimeros;Sopa;apio;fotos/sopa.webp\n');
+  const out = join(dir, 'salida');
+  const mal = run(join(dir, 'carta.csv'), '--nombre', 'Casa', '--menu-dia', join(dir, 'menu.csv'), '--salida', out);
+  assert.equal(mal.status, 1);
+  assert.match(mal.stderr, /Menú del día, línea 2 .*sopa\.webp/);
+  assert.ok(!existsSync(out));
+  writeFileSync(join(dir, 'fotos', 'sopa.webp'), 'y');
+  const r = run(join(dir, 'carta.csv'), '--nombre', 'Casa', '--menu-dia', join(dir, 'menu.csv'), '--precio-menu', '12,50', '--salida', out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, 'fotos', 'pan.webp')) && existsSync(join(out, 'fotos', 'sopa.webp')) && !existsSync(join(out, 'fotos', 'fotos')));
+  assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /12,50 €/);
+  assert.match(run(EJEMPLO, '--nombre', 'a', '--precio-menu', '12').stderr, /--menu-dia/);
+  assert.match(run(EJEMPLO, '--nombre', 'a', '--menu-dia', EJEMPLO, '--precio-menu', 'gratis').stderr, /--precio-menu/);
 });

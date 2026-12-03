@@ -76,3 +76,20 @@ test('el color del local solo se usa como texto si se lee', () => {
   assert.match(paginaCarta(carta, { nombre: 'X', color: '#f5d742', estilo: 'lata' }), /--marca:#1f2d5c/);
   assert.match(paginaCarta(carta, { nombre: 'X', color: '#8a1c14', estilo: 'lata' }), /--marca:#8a1c14/);
 });
+
+test('menú del día, fotos y ficha del plato', () => {
+  const menu = leerCarta('seccion;plato;alergenos;foto\nPrimeros;Lentejas;apio;fotos/lentejas.webp\nSegundos;Pollo;ninguno;\n');
+  const html = paginaCarta(carta, { nombre: 'Casa', menuDia: { carta: menu, precio: 13.5, incluye: 'Pan & bebida' }, nota: 'Fotos <de prueba>' });
+  assert.match(html, /id="menu-del-dia"/);
+  assert.match(html, /13,50 €/);
+  assert.match(html, /Pan &amp; bebida/);
+  assert.match(html, /Fotos &lt;de prueba&gt;/);
+  assert.match(html, /href="#menu-del-dia"/);
+  assert.match(html, /data-foto="fotos\/lentejas.webp"/);
+  assert.match(html, /<img class="mini" src="fotos\/lentejas.webp"/);
+  assert.match(html, /<dialog id="ficha" class="hoja"/);
+  assert.match(html, /id="filtros"/);
+  assert.equal((html.match(/class="chip"/g) ?? []).length, 14);
+  // la tabla imprimible también lleva los platos del menú
+  assert.match(paginaImprimible(carta, { nombre: 'Casa', menuDia: { carta: menu } }), /Menú del día · Primeros/);
+});

@@ -9,7 +9,9 @@ import { ESTILOS, NOMBRES_ESTILO } from '../src/estilos.js';
 const dir = resolve(process.argv[2] ?? 'sitio');
 const base = (process.argv[3] ?? 'https://marcosvil01.github.io/carta-alergenos/').replace(/\/?$/, '/');
 const BIN = fileURLToPath(new URL('../bin/carta-alergenos.js', import.meta.url));
-const CSV = fileURLToPath(new URL('../ejemplo/carta.csv', import.meta.url));
+// Datos de la demo (con fotos y menú del día): docs/demo, fuera del paquete de npm.
+const CSV = fileURLToPath(new URL('../docs/demo/carta.csv', import.meta.url));
+const MENU = fileURLToPath(new URL('../docs/demo/menu-del-dia.csv', import.meta.url));
 
 const COLOR = { lata: '#b8322a', pizarra: '#ecc94b', clasica: '#1f6f5c' };
 const DESC = {
@@ -21,7 +23,9 @@ const DESC = {
 rmSync(dir, { recursive: true, force: true });
 for (const e of NOMBRES_ESTILO) {
   const r = spawnSync(process.execPath, [BIN, CSV, '--nombre', 'Casa Ejemplo', '--subtitulo', 'Cocina de mercado',
-    '--estilo', e, '--color', COLOR[e], '--url', base + e + '/', '--salida', join(dir, e)], { encoding: 'utf8' });
+    '--estilo', e, '--color', COLOR[e], '--url', base + e + '/', '--salida', join(dir, e),
+    '--menu-dia', MENU, '--precio-menu', '13,50', '--menu-incluye', 'Incluye pan, bebida y postre o café',
+    '--nota', 'Fotos de ejemplo de Wikimedia Commons (CC BY, CC BY-SA y CC0): créditos en el repositorio, docs/demo/CREDITOS.md.'], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error(r.stderr);
 }
 
@@ -70,13 +74,20 @@ iframe{display:block;border:0;transform-origin:0 0;background:#fff}
 footer{padding-bottom:3rem;color:#5b5d62;font-size:.95rem}
 code{font:.88rem ui-monospace,Consolas,monospace;background:#dbd8cf;padding:.15rem .45rem;border-radius:4px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.marco,.grupo button{transition:none}}
-@media (max-width:700px){.mandos{position:static}.grupo button{padding:.55rem .75rem}}
+@media (max-width:700px){
+.mandos{position:static}.grupo button{padding:.55rem .75rem}
+#g-disp,.ancho,.pista,.asa,.puesto h2,[data-v="todos"]{display:none}
+.escena{padding:0 0 1.5rem}.puesto{width:100%}
+.marco{width:100%!important;padding:0;border-radius:0;box-shadow:none;border-block:1px solid #cbc7bc}
+.pantalla{border-radius:0}
+iframe{width:100%!important;transform:none!important}
+}
 </style>
 </head>
 <body>
 <header class="cab">
   <h1>Carta con alérgenos, desde un Excel</h1>
-  <p>El restaurante rellena una hoja con sus platos y sus alérgenos; <code>carta-alergenos</code> genera la carta para el QR de la mesa, la tabla para imprimir y el código QR. Marca en la carta lo que no puedes comer: oculta esos platos y avisa de las trazas.</p>
+  <p>El restaurante rellena una hoja con sus platos y sus alérgenos; <code>carta-alergenos</code> genera la carta para el QR de la mesa, la tabla para imprimir y el código QR. Con fotos de cada plato, ficha que se abre y se desliza, y menú del día. Marca lo que no puedes comer: oculta esos platos y avisa de las trazas.</p>
 </header>
 <div class="mandos" role="toolbar" aria-label="Opciones de la demostración">
   <div class="grupo" id="g-estilo" aria-label="Estilo">${NOMBRES_ESTILO.map((e) => `<button type="button" data-v="${e}">${ESTILOS[e].nombre}</button>`).join('')}<button type="button" data-v="todos">Los tres</button></div>
@@ -87,7 +98,7 @@ code{font:.88rem ui-monospace,Consolas,monospace;background:#dbd8cf;padding:.15r
 <p class="pista">Arrastra el asa del lateral para estirar la pantalla.</p>
 <main class="escena" id="escena"></main>
 <footer>
-  <p>Platos de ejemplo, inventados. Código abierto, licencia MIT: <a href="https://github.com/marcosvil01/carta-alergenos">github.com/marcosvil01/carta-alergenos</a>. Uso: <code>npx carta-alergenos carta.csv --nombre "Tu bar" --estilo lata</code></p>
+  <p>Restaurante y platos de ejemplo, inventados. Fotos de Wikimedia Commons (CC BY, CC BY-SA y CC0): <a href="https://github.com/marcosvil01/carta-alergenos/blob/main/docs/demo/CREDITOS.md">créditos</a>. Código abierto, licencia MIT: <a href="https://github.com/marcosvil01/carta-alergenos">github.com/marcosvil01/carta-alergenos</a>. Uso: <code>npx carta-alergenos carta.csv --nombre "Tu bar" --estilo lata</code></p>
 </footer>
 <script>
 (()=>{const D=${datos};const esc=document.getElementById('escena'),gE=document.getElementById('g-estilo'),gD=document.getElementById('g-disp'),ancho=document.getElementById('ancho'),enl=document.getElementById('enlaces');
@@ -101,7 +112,8 @@ esc.innerHTML=lista.map(e=>'<section class="puesto"><div class="marco"><div clas
 const e1=lista.length===1?lista[0]:'lata';enl.innerHTML='<a href="'+e1+'/">Abrir a pantalla completa</a><a href="'+e1+'/alergenos.html">Tabla para imprimir</a><a href="'+e1+'/qr.svg">Código QR</a>';
 for(const b of gE.children)b.setAttribute('aria-pressed',b.dataset.v===estilo);
 for(const b of esc.querySelectorAll('.asa'))asa(b);medir()}
-function medir(){for(const b of gD.children)b.setAttribute('aria-pressed',b.dataset.v===disp[0]&&w===disp[2]);
+function medir(){if(innerWidth<=700){if(estilo==='todos'){estilo='lata';montar();return}
+for(const m of esc.querySelectorAll('.marco')){m.style.height=Math.max(480,innerHeight-80)+'px';m.querySelector('iframe').style.height='100%'}return}for(const b of gD.children)b.setAttribute('aria-pressed',b.dataset.v===disp[0]&&w===disp[2]);
 const n=esc.children.length,gap=parseFloat(getComputedStyle(esc).columnGap)||0;
 const libreW=(esc.clientWidth-parseFloat(getComputedStyle(esc).paddingLeft)*2-gap*(n-1))/n-28;const h=alto();
 const libreH=Math.max(420,innerHeight-esc.offsetTop-90);const bisel=w<600?12:w<1000?14:10;

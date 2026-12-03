@@ -3,9 +3,11 @@ import { ALERGENOS } from './alergenos.js';
 import { esc } from './util.js';
 import { simbolos, icono, COLOR } from './iconos.js';
 
-export function paginaImprimible(carta, { nombre, actualizado }) {
+export function paginaImprimible(carta, { nombre, actualizado, menuDia } = {}) {
+  // El menú del día también se sirve: sus platos van en la tabla, delante de la carta.
+  const secciones = [...(menuDia?.carta.secciones.map((s) => ({ ...s, nombre: `Menú del día · ${s.nombre}` })) ?? []), ...carta.secciones];
   const cab = ALERGENOS.map((a) => `<th scope="col"><span>${esc(a.nombre)}</span>${icono(a.id)}</th>`).join('');
-  const filas = carta.secciones.map((s) => `
+  const filas = secciones.map((s) => `
 <tr class="sec"><th colspan="${ALERGENOS.length + 1}" scope="rowgroup">${esc(s.nombre)}</th></tr>
 ${s.platos.map((p) => `<tr><th scope="row">${esc(p.nombre)}</th>${ALERGENOS.map((a) =>
     p.alergenos.includes(a.id) ? `<td class="si" style="--c:${COLOR[a.id]}"><span class="pt" role="img" aria-label="Contiene"></span></td>`
@@ -14,6 +16,7 @@ ${s.platos.map((p) => `<tr><th scope="row">${esc(p.nombre)}</th>${ALERGENOS.map(
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alérgenos · ${esc(nombre)}</title>
 <style>

@@ -46,13 +46,21 @@ nav.secciones a::after{background:var(--marca);height:3px}
 .alg .et{flex-basis:100%}
 .trz{font:600 .85rem/1.35 var(--et);letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
 .marca{border:1.5px solid currentColor;border-radius:50%;width:1.25rem;height:1.25rem;font-size:.75rem;letter-spacing:0}
-dialog{border-radius:6px;box-shadow:0 0 0 2px var(--oro),0 0 0 6px var(--fondo),0 0 0 7px var(--oro),0 24px 60px rgb(0 0 0/.35)}
-dialog h2{font:400 1.6rem/1.1 var(--display);color:var(--marca)}
-.opciones label{font:600 1rem/1.1 var(--et);letter-spacing:.03em;text-transform:uppercase;border-radius:4px}
-.opciones label:has(input:checked){background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
-.acciones .ok{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
-.acciones button{font:700 .95rem/1 var(--et);letter-spacing:.12em;text-transform:uppercase}
-.resumen{border-left:4px solid var(--oro);border-radius:0;background:var(--panel)}
+.filtros{background:var(--fondo);border-bottom:2px solid var(--tinta)}
+.filtros-t,.resumen{font-family:var(--et);font-size:1rem;letter-spacing:.04em}
+.chip{font:600 .95rem/1 var(--et);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;background:var(--panel)}
+.filtros-pie button{font:700 .95rem/1 var(--et);letter-spacing:.1em;text-transform:uppercase}
+.mini-marco{border-radius:3px;box-shadow:0 0 0 2px var(--fondo),0 0 0 3.5px var(--oro)}
+dialog.hoja{border-top:6px double var(--oro)}
+.hoja h2{font:400 1.7rem/1.1 var(--display);color:var(--marca)}
+.hoja-foto{border-bottom:4px double var(--oro)}
+.hoja-nav button{font:700 .95rem/1 var(--et);letter-spacing:.1em;text-transform:uppercase}
+.menu-dia{border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:3px;padding:0 var(--margen) .5rem;margin-inline:.25rem}
+.menu-dia .banda{margin:0 calc(-1 * var(--margen)) 0;background:var(--acento);color:var(--sobre)}
+.menu-dia .banda .n{color:var(--sobre)}
+.menu-precio{font:400 2rem/1 var(--display);color:var(--marca)}
+.menu-incluye{font:600 1rem/1.3 var(--et);letter-spacing:.06em;text-transform:uppercase}
+.menu-sub{font:700 1rem/1 var(--et);letter-spacing:.22em;color:var(--oro)}
 footer.pie{border-top:4px double var(--oro)}
 `,
   },
@@ -68,7 +76,7 @@ footer.pie{border-top:4px double var(--oro)}
     oscuro: '',
     css: `
 html{background:#5b3a22}
-body{background:radial-gradient(120% 60% at 20% 0%,#2b3236 0%,#20262a 55%) fixed;color:var(--tinta);max-width:74rem;margin:0 auto;box-shadow:0 0 0 10px #6b4428,0 0 0 12px #4a2c17;min-height:100vh}
+body{background:radial-gradient(120% 60% at 20% 0%,#2b3236 0%,#20262a 55%) #20262a;color:var(--tinta);max-width:74rem;margin:0 auto;box-shadow:0 0 0 10px #6b4428,0 0 0 12px #4a2c17;min-height:100vh}
 .cab{text-align:center;padding:2.5rem 1.25rem 1rem}
 .medallon .pre,.medallon .post{display:none}
 .medallon h1{font:700 clamp(2.4rem,11vw,3.2rem)/1 var(--mano);letter-spacing:.01em}
@@ -92,14 +100,26 @@ nav.secciones a::after{background:var(--tiza);height:2px;border-radius:2px}
 .sin-alg .et{display:inline}
 .trz{color:var(--suave)}
 .marca{border:1.5px solid currentColor;border-radius:50%;width:1.35rem;height:1.35rem;font-size:.85rem}
-dialog{background:#262d31;border:2px solid var(--linea)}
-dialog h2{font:700 1.9rem/1.1 var(--mano);color:var(--tiza)}
-.opciones label{font:700 1.05rem/1.1 var(--mano)}
-@media (max-width:24rem){.opciones label{font-size:.92rem}}
-.opciones label:has(input:checked){border-color:var(--tiza);color:var(--tiza);background:rgb(236 201 75/.08)}
-.acciones .ok{background:var(--tiza);color:#20262a;border-color:var(--tiza)}
-.acciones button{font:700 1.1rem/1 var(--mano)}
-.resumen{background:var(--panel);font-family:var(--mano);font-size:1.1rem}
+.filtros{background:#20262a;border-bottom:2px dashed var(--linea)}
+.filtros-t{font-family:var(--mano);font-size:1.05rem}
+.resumen{font-family:var(--mano);font-size:1.1rem;color:var(--tiza)}
+.chip{font:700 1.05rem/1 var(--mano);background:transparent;border-style:dashed}
+.chip[aria-pressed="true"]{background:var(--tiza);color:#20262a;border-color:var(--tiza);border-style:solid}
+.chip-ico::after{box-shadow:none}
+.filtros-pie button{font:700 1.1rem/1 var(--mano)}
+.plato-c:hover,.plato-c:active{background:rgb(255 255 255/.04)}
+.mini-marco{border-radius:2px;background:#efeee8;padding:4px 4px 12px;height:6.25rem;transform:rotate(2deg);box-shadow:0 4px 10px rgb(0 0 0/.4)}
+.mini{border-radius:1px}
+dialog.hoja{background:#262d31;border-top:2px dashed var(--linea)}
+.hoja h2{font:700 2rem/1.05 var(--mano)}
+.hoja .pre{font-size:1.6rem}
+.hoja-nav{background:rgb(38 45 49/.92)}
+.hoja-nav button{font:700 1.1rem/1 var(--mano);border-style:dashed}
+.menu-dia{border:2px dashed var(--tiza);border-radius:6px;padding:0 var(--margen) .5rem;transform:rotate(-.4deg)}
+.menu-dia .banda{margin-top:.75rem;border-bottom:0}
+.menu-precio{font:700 2.2rem/1 var(--mano);color:var(--tiza)}
+.menu-incluye{font-family:var(--mano);font-size:1.1rem;color:var(--verde)}
+.menu-sub{font:700 1.3rem/1 var(--mano);letter-spacing:.02em;text-transform:none;color:var(--verde);text-decoration:underline;text-decoration-style:wavy;text-underline-offset:6px;text-decoration-thickness:1px}
 `,
   },
 
@@ -138,11 +158,17 @@ nav.secciones a::after{background:var(--acento);height:2px}
 .sin-alg,.trz{font-size:.875rem;color:var(--suave)}
 .sin-alg .et{font-weight:400}
 .marca{border:1.5px solid currentColor;border-radius:4px;width:1.15rem;height:1.15rem;font-size:.7rem}
-dialog{border-radius:18px}
-dialog h2{font:700 1.4rem/1.2 var(--sans)}
-.opciones label{border-radius:12px}
-.opciones label:has(input:checked){border-color:var(--acento);background:var(--chip);font-weight:600}
-.acciones .ok{background:var(--acento);color:var(--sobre);border-color:var(--acento)}
+.filtros{background:color-mix(in srgb,var(--fondo) 96%,transparent);border-bottom:1px solid var(--linea)}
+.chip{font-size:.9rem;font-weight:550;background:var(--chip);border-color:transparent}
+.chip[aria-pressed="true"]{background:var(--acento);color:var(--sobre);border-color:var(--acento)}
+.chip-ico::after{box-shadow:0 0 0 1.5px var(--acento)}
+.mini-marco{width:6rem;height:6rem;border-radius:14px}
+.hoja h2{font:700 1.45rem/1.2 var(--sans);letter-spacing:-.01em}
+.hoja .pre{font-size:1.2rem;font-weight:700}
+.menu-dia{background:color-mix(in srgb,var(--acento) 7%,var(--fondo));border-radius:18px;padding:.25rem var(--margen) .75rem}
+.menu-dia .banda .n{display:inline-block;margin-bottom:.4rem;padding:.2rem .6rem;border-radius:999px;background:var(--acento);color:var(--sobre);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.menu-dia .plato{border-bottom-color:color-mix(in srgb,var(--acento) 15%,var(--linea))}
+.menu-precio{color:var(--marca)}
 `,
   },
 };

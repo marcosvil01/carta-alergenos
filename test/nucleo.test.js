@@ -71,3 +71,14 @@ test('errores: precio, nombre, codificación', () => {
 test('se juntan todos los errores, no solo el primero', () => {
   assert.equal(errores('plato;alergenos\nA;\nB;xx\nC;\n').length, 3);
 });
+
+test('SEGURIDAD: columna foto solo admite imágenes junto al CSV o https', () => {
+  const con = (f) => leerCarta(`plato;alergenos;foto\nPan;gluten;${f}\n`).secciones[0].platos[0].foto;
+  assert.equal(con('fotos/pan.webp'), 'fotos/pan.webp');
+  assert.equal(con('fotos\\pan.jpg'), 'fotos/pan.jpg');
+  assert.equal(con('https://ejemplo.com/pan.jpg'), 'https://ejemplo.com/pan.jpg');
+  assert.equal(con(''), null);
+  for (const mala of ['../secreto.jpg', 'C:/x.jpg', '/etc/passwd', 'pan.svg', 'javascript:alert(1)', 'http://x.com/a.jpg', 'a"onerror=x.jpg']) {
+    assert.match(errores(`plato;alergenos;foto\nPan;gluten;${mala}\n`).join('\n'), /foto/, mala);
+  }
+});

@@ -10,6 +10,7 @@ const COLUMNAS = {
   precio: ['precio', 'pvp'],
   alergenos: ['alergenos', 'contiene'],
   trazas: ['trazas', 'puede contener'],
+  foto: ['foto', 'imagen', 'fotografia'],
 };
 
 const AMBIGUOS = {
@@ -23,6 +24,14 @@ export class ErrorCarta extends Error {
     super(`La carta tiene ${errores.length} error(es):\n` + errores.map((e) => `  - ${e}`).join('\n'));
     this.errores = errores;
   }
+}
+
+// Foto: un archivo de imagen junto al CSV (sin salir de su carpeta) o una dirección https.
+export function fotoValida(f) {
+  if (/^https:\/\/[^\s"'<>()\\]+$/i.test(f)) return true;
+  const partes = f.split('/');
+  return /\.(jpe?g|png|webp|avif)$/i.test(f) && !/^[a-z]:/i.test(f)
+    && partes.every((p) => p && p !== '..' && /^[\p{L}\p{N}_\-. ]+$/u.test(p));
 }
 
 const separarLista = (s) => s.split(/[,;/|+]|\by\b/).map((x) => x.trim()).filter(Boolean);
@@ -80,6 +89,8 @@ export function leerCarta(texto) {
       actual = secciones.find((s) => s.nombre === nombreSeccion) ?? { nombre: nombreSeccion, platos: [] };
       if (!secciones.includes(actual)) secciones.push(actual);
     }
+    const foto = v('foto').replaceAll('\\', '/');
+    if (foto && !fotoValida(foto)) errores.push(`${donde}: foto «${v('foto')}» no válida: pon el nombre de un archivo jpg, png, webp o avif que esté junto al CSV, o una dirección https://`);
     const alergenos = leerAlergenos(v('alergenos'), donde, errores, true);
     // «Puede contener trazas» solo tiene sentido para lo que el plato no contiene ya.
     const trazas = leerAlergenos(v('trazas'), donde, errores, false).filter((id) => !alergenos.includes(id));
@@ -90,6 +101,7 @@ export function leerCarta(texto) {
       precio: precio ? Number(precio.replace(',', '.')) : null,
       alergenos,
       trazas,
+      foto: foto || null,
     });
   }
   if (errores.length) throw new ErrorCarta(errores);
