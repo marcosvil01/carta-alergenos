@@ -1,0 +1,9 @@
+{
+  "name": "carta-alergenos",
+  "version": "0.1.0",
+  "description": "De un Excel/CSV a la carta del restaurante con los 14 alérgenos: web para el móvil con filtro, tabla imprimible para Sanidad y QR.",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
