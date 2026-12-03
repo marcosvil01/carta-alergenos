@@ -2,8 +2,45 @@
   "name": "carta-alergenos",
   "version": "0.1.0",
   "description": "De un Excel/CSV a la carta del restaurante con los 14 alérgenos: web para el móvil con filtro, tabla imprimible para Sanidad y QR.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcosvil01/carta-alergenos.git"
+  },
+  "homepage": "https://github.com/marcosvil01/carta-alergenos#readme",
+  "bugs": {
+    "url": "https://github.com/marcosvil01/carta-alergenos/issues"
+  },
   "type": "module",
-  "scripts": { "test": "node --test" },
+  "bin": {
+    "carta-alergenos": "bin/carta-alergenos.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "ejemplo"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "alergenos",
+    "carta",
+    "menu",
+    "restaurante",
+    "hosteleria",
+    "qr",
+    "1169/2011",
+    "allergens",
+    "restaurant"
+  ],
   "license": "MIT",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
 }

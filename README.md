@@ -1,0 +1,69 @@
+# carta-alergenos
+
+De un Excel a la carta de tu restaurante con los **14 alérgenos obligatorios**: una web para el móvil con filtro «¿qué no puedes comer?», la **tabla de alérgenos para imprimir** que piden en las inspecciones y el **QR** para las mesas.
+
+Sin servidor, sin base de datos y sin conexión: genera archivos HTML que puedes subir a cualquier hosting o abrir en el propio ordenador.
+
+## Uso
+
+1. Haz la carta en Excel o Google Sheets con estas columnas y guárdala como **CSV UTF-8**:
+
+| Sección | Plato | Descripción | Precio | Alérgenos | Trazas |
+|---|---|---|---|---|---|
+| Para picar | Croquetas de jamón | Seis unidades | 9,50 | gluten, leche, huevos | |
+| Para picar | Pimientos de Padrón | | 7 | ninguno | |
+| Postres | Tarta de queso | Al horno | 6,50 | leche, huevos, gluten | frutos de cáscara |
+
+Solo son obligatorias **Plato** y **Alérgenos**. Tienes un ejemplo completo en [`ejemplo/carta.csv`](ejemplo/carta.csv).
+
+2. Genera la carta:
+
+```bash
+npx carta-alergenos carta.csv --nombre "Casa Pepe" --color "#9a3412" --url https://casapepe.example/carta
+```
+
+Sale una carpeta `carta/` con:
+
+- `index.html`: la carta para el móvil, con filtro por alérgenos y modo oscuro.
+- `alergenos.html`: la tabla de platos × 14 alérgenos, lista para imprimir en A4 apaisado.
+- `qr.svg`: el código QR que lleva a la carta (solo si pasas `--url`).
+
+## Seguridad alimentaria: por qué es estricto
+
+Una carta de alérgenos con un fallo es peor que no tenerla. Por eso **no se genera nada** si:
+
+- algún plato tiene la columna de alérgenos vacía (si no tiene ninguno, escribe `ninguno`);
+- aparece algo que no es uno de los 14 alérgenos (`marisco` no vale: escribe `crustáceos` y/o `moluscos`);
+- el archivo no está en UTF-8 (las tildes saldrían mal).
+
+Se admiten formas habituales (`lácteos`, `lactosa`, `frutos secos`, `huevo`…), con o sin tildes y mayúsculas.
+
+Los 14 alérgenos son los del anexo II del [Reglamento (UE) 1169/2011](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32011R1169): gluten, crustáceos, huevos, pescado, cacahuetes, soja, leche, frutos de cáscara, apio, mostaza, sésamo, sulfitos, altramuces y moluscos.
+
+**La información de cada plato es responsabilidad del establecimiento.** Esta herramienta la presenta y comprueba que esté completa; no puede saber qué lleva cada receta.
+
+## Opciones
+
+| Opción | Qué hace |
+|---|---|
+| `--nombre` | Nombre del local (obligatorio) |
+| `--subtitulo` | Línea bajo el nombre |
+| `--color` | Color del local en hex; el texto encima se pone blanco o negro según el contraste |
+| `--url` | Dónde estará publicada la carta; genera `qr.svg` |
+| `--salida` | Carpeta de salida (por defecto `carta`) |
+| `--fecha` | Fecha de la última revisión (por defecto, hoy) |
+
+## Desde código
+
+```js
+import { leerCarta, paginaCarta, paginaImprimible } from 'carta-alergenos';
+const carta = leerCarta(textoCSV); // lanza ErrorCarta con la lista de errores
+```
+
+## English
+
+Turns a spreadsheet (CSV) into a restaurant menu showing the 14 EU allergens: a mobile web page with an allergen filter, a printable allergen matrix for inspections and a QR code. Strict on purpose: it refuses to build if any dish lacks allergen information.
+
+## Licencia
+
+MIT
