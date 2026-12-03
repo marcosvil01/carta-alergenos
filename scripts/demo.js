@@ -1,7 +1,7 @@
 // Genera la web de demostración (GitHub Pages): los tres estilos con la carta de ejemplo y una portada.
 // Uso: node scripts/demo.js [carpeta] [url base]
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ESTILOS, NOMBRES_ESTILO } from '../src/estilos.js';
@@ -34,6 +34,9 @@ const datos = JSON.stringify({ estilos: Object.fromEntries(NOMBRES_ESTILO.map((e
 
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, '.nojekyll'), '');
+// El esquema del formato común se publica en la dirección de su $id.
+mkdirSync(join(dir, 'formato'), { recursive: true });
+copyFileSync(fileURLToPath(new URL('../formato/carta-1.schema.json', import.meta.url)), join(dir, 'formato', 'carta-1.schema.json'));
 writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html>
 <html lang="es">
 <head>

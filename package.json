@@ -15,14 +15,16 @@
     "carta-alergenos": "bin/carta-alergenos.js"
   },
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./formato/carta-1.schema.json": "./formato/carta-1.schema.json"
   },
   "files": [
     "bin",
     "src",
     "ejemplo",
     "fuentes",
-    "LICENSE-lucide.txt"
+    "LICENSE-lucide.txt",
+    "formato"
   ],
   "scripts": {
     "test": "node --test"

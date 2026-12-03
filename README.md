@@ -101,10 +101,36 @@ Los 14 alérgenos son los del anexo II del [Reglamento (UE) 1169/2011](https://e
 | `--menu-incluye` | Qué incluye el menú |
 | `--nota` | Línea extra al pie de la carta (por ejemplo, créditos de las fotos) |
 
+## Formato común (JSON) para conectar otras herramientas
+
+Además de `index.html`, cada carta genera `carta.json` en el formato común **`carta-alergenos/1`**: platos, precios, fotos, los 14 alérgenos por su id y el menú del día. Un panel de edición, un sistema de pedidos o una pantalla de cocina pueden leerlo o escribirlo sin depender de este programa, y la carta también se genera desde ese JSON:
+
+```bash
+npx carta-alergenos carta.json --salida carta
+```
+
+```json
+{
+  "formato": "carta-alergenos/1",
+  "local": { "nombre": "Casa Pepe" },
+  "secciones": [
+    { "nombre": "Para picar", "platos": [
+      { "nombre": "Croquetas", "precio": 9.5, "alergenos": ["gluten", "leche", "huevos"], "foto": "fotos/croquetas.webp" },
+      { "nombre": "Pimientos de Padrón", "precio": 7, "alergenos": [] }
+    ] }
+  ],
+  "menuDia": { "precio": 13.5, "incluye": "Pan, bebida y postre", "secciones": [] }
+}
+```
+
+- Esquema: [`formato/carta-1.schema.json`](formato/carta-1.schema.json) (JSON Schema 2020-12), también publicado en https://marcosvil01.github.io/carta-alergenos/formato/carta-1.schema.json.
+- Igual de estricto que el CSV: `alergenos` es obligatorio en cada plato (`[]` si no tiene ninguno) y solo valen los 14 ids oficiales.
+- Versiones: dentro de la 1 solo se añaden campos opcionales y los desconocidos se ignoran; un cambio que rompa sube a `carta-alergenos/2`.
+
 ## Desde código
 
 ```js
-import { leerCarta, paginaCarta, paginaImprimible } from 'carta-alergenos';
+import { leerCarta, leerCartaJSON, cartaAJSON, paginaCarta, paginaImprimible } from 'carta-alergenos';
 const carta = leerCarta(textoCSV); // lanza ErrorCarta con la lista de errores
 ```
 
